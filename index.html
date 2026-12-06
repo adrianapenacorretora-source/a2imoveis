@@ -3,13 +3,430 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A2 Imóveis — Guarapari/ES</title>
-<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:40px auto;padding:20px;color:#3A5541;line-height:1.6}
-h1{font-size:1.4em}code{background:#f5f3ec;padding:2px 6px;border-radius:4px}</style>
+<title>A2 Imóveis — Guarapari/ES | Venda e Temporada</title>
+<meta name="description" content="Lançamentos, prontos para morar e temporada na Praia do Morro, Guarapari/ES. Corretora Adriana Pena — CRECI/ES 011499 F.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#22332a;background:#faf9f6;line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:#22332a;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+.brand{color:#fff;font-weight:800;letter-spacing:2px;font-size:1.05rem}
+.brand span{color:#c9a227}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;opacity:.92}
+.nav a:hover{opacity:1;color:#c9a227}
+.hero{background:linear-gradient(rgba(34,51,42,.82),rgba(34,51,42,.82)),url('artes/reveillon-praia-do-morro-feed.png') center/cover;color:#fff;text-align:center;padding:88px 20px}
+.hero h1{font-size:2.3rem;margin-bottom:14px;line-height:1.2}
+.hero p{max-width:640px;margin:0 auto 26px;opacity:.95;font-size:1.02rem}
+.btn{display:inline-block;background:#c9a227;color:#22332a;font-weight:700;padding:13px 30px;border-radius:30px;text-decoration:none;transition:.2s;font-size:.95rem}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);margin-left:8px}
+section{padding:56px 0}
+.s-title{font-size:1.85rem;color:#3a5541;margin-bottom:8px;text-align:center;line-height:1.25}
+.s-sub{text-align:center;color:#5a6b78;max-width:700px;margin:0 auto 30px;font-size:.96rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.08);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.card-img{width:100%;background:#e9e6df}
+.card-img img{width:100%;height:auto;object-fit:contain;display:block}
+.card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.tag{display:inline-block;background:#e8e3d6;color:#3a5541;font-size:.7rem;font-weight:bold;padding:4px 12px;border-radius:20px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.tag.pre{background:#e8f0fe}
+.tag.obra{background:#fff3cd}
+.tag.pronto{background:#d4edda}
+.card h3{font-size:1.15rem;margin-bottom:6px;line-height:1.3}
+.card .loc{color:#5a6b78;font-size:.88rem;margin-bottom:12px}
+.card ul{list-style:none;margin-bottom:14px;flex:1}
+.card ul li{font-size:.88rem;padding:3px 0}
+.card ul li::before{content:'✓ ';color:#5a7a62;font-weight:bold}
+.card .preco{font-size:1.2rem;font-weight:800;color:#3a5541;margin-bottom:14px}
+.card .preco small{display:block;font-size:.76rem;font-weight:400;color:#5a6b78;margin-top:3px;line-height:1.45}
+.card .btn{font-size:.85rem;padding:10px 22px;text-align:center}
+.selo{background:#c9a227;color:#22332a;font-weight:800;font-size:.75rem;padding:6px 10px;border-radius:8px;margin-bottom:10px;text-align:center;letter-spacing:.3px}
+.tbl-wrap{overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:#3a5541;color:#fff;text-align:left;padding:12px 16px;font-size:.84rem}
+td{padding:12px 16px;border-bottom:1px solid #eee;font-size:.9rem}
+tr:hover td{background:#f6f4ee}
+.contato{background:#3a5541;color:#fff;text-align:center;padding:60px 20px}
+.contato h2{font-size:1.85rem;margin-bottom:10px}
+footer{background:#22332a;color:#cfc9b8;text-align:center;padding:26px 20px;font-size:.85rem;line-height:1.8}
+footer a{color:#c9a227}
+@media(max-width:640px){.hero h1{font-size:1.6rem}.s-title{font-size:1.4rem}.hero{padding:64px 18px}section{padding:40px 0}}
+</style>
 </head>
 <body>
-<h1>Publicação em andamento</h1>
-<p>O site novo está sendo enviado em partes. Se você chegou aqui agora, aguarde alguns minutos e <a href="/">recarregue</a>.</p>
-<p>— A2 Empreendimentos</p>
+<header>
+  <div class="nav">
+    <div class="brand">A2 <span>EMPREENDIMENTOS</span></div>
+    <nav>
+      <a href="#empreendimentos">Comprar</a>
+      <a href="#prontos">Prontos</a>
+      <a href="#temporada">Temporada</a>
+      <a href="#administracao">Administração</a>
+      <a href="#investir">Investir</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Gestão de Negócios e Criação de Patrimônio</h1>
+  <p>Existem dois tipos de corretor: o que mostra apartamento e o que constrói patrimônio. Na A2, não vendemos imóveis — estruturamos negócios, com estudo de mercado antes de cada oferta.</p>
+  <a class="btn" href="https://wa.me/5527997111037?text=Ol%C3%A1%2C%20Adriana!%20Quero%20construir%20patrim%C3%B4nio%20em%20Guarapari.">Quero construir patrimônio</a>
+  <a class="btn sec" href="#empreendimentos">Ver empreendimentos</a>
+</div>
+
+<section style="background:linear-gradient(135deg,#22332a,#3a5541);color:#fff;text-align:center;padding:48px 20px">
+  <div class="container">
+    <p style="font-size:.82rem;letter-spacing:3px;text-transform:uppercase;color:#c9a227;margin-bottom:10px">Temporada de Verão 2027</p>
+    <h2 style="color:#fff;font-size:1.9rem;margin-bottom:12px">Réveillon na Praia do Morro</h2>
+    <p style="max-width:620px;margin:0 auto 24px;opacity:.95">Fogos em 7 praias, shows na orla e o melhor lugar pra viver a virada: o seu apartamento em Guarapari. Pacote 28/12 a 02/01 — vagas limitadas.</p>
+    <a class="btn" href="https://wa.me/5527997111037?text=Quero%20garantir%20meu%20R%C3%A9veillon%202027%20em%20Guarapari!">Garantir meu Réveillon 2027</a>
+  </div>
+</section>
+
+<section id="empreendimentos">
+  <div class="container">
+    <h2 class="s-title">Lançamentos e Em Construção</h2>
+    <p class="s-sub">Estudo de mercado antes de cada oferta — só entra na carteira o que passa no filtro. Preços atualizados em 04/12/2026.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img"><img src="artes/pantheon-feed.png" alt="Ed. Pantheon — fachada" loading="lazy"></div>
+        <div class="card-body">
+          <div class="selo">🔥 14 UNIDADES • ENTREGA MAR/27</div>
+          <span class="tag pre">Em Construção</span>
+          <h3>Ed. Pantheon</h3>
+          <p class="loc">Centro • Viga Forte</p>
+          <ul><li>3q suíte • 80 a 153m²</li><li>2 vagas por unidade</li><li>Loja 01: R$ 924 mil</li></ul>
+          <p class="preco">R$ 1.310.000 – 1.618.000<small>14 unidades disponíveis • 72% vendido</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Ed.%20Pantheon!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img"><img src="artes/kairos-enseada-azul.png" alt="Ed. Kairós — fachada" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag pre">Lançamento</span>
+          <h3>Ed. Kairós</h3>
+          <p class="loc">Enseada Azul • Aguiar de Paula</p>
+          <ul><li>2q e 3q • 66–104m²</li><li>Lazer completo na cobertura</li><li>Quadra do mar de Peracanga</li></ul>
+          <p class="preco">R$ 860.000 – 1.380.000<small>23 unidades • sinal 15% + chaves 10% + 8 anuais + 100x</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Ed.%20Kairós!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img"><img src="artes/mazzelli-centro-feed.png" alt="Ed. Mazzelli e Almeida" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag pre">Em Construção</span>
+          <h3>Ed. Mazzelli &amp; Almeida</h3>
+          <p class="loc">Centro • Ideally Construtora</p>
+          <ul><li>3 dormitórios (1 suíte) • 99–315m²</li><li>2 vagas de garagem</li><li>Entrega dez/2029</li></ul>
+          <p class="preco">R$ 1.590.000 – 3.100.000<small>45 unidades • 10% sinal + 72x + 6 anuais + chaves</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Mazzelli%20e%20Almeida!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pre">Em Construção</span>
+          <h3>Ed. Taciana Lima</h3>
+          <p class="loc">Praia do Morro • Av. Paris esq. Oceânica</p>
+          <ul><li>2-3q • 75,20–119,10m²</li><li>Parcelamento direto 100x</li><li>Entrega dez/2028</li></ul>
+          <p class="preco">R$ 1.000.770 – 2.012.661<small>16 unidades • apto 1004 é a entrada</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Taciana%20Lima!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pre">Em Construção</span>
+          <h3>Res. Orchid Gardens</h3>
+          <p class="loc">Praia do Morro • Tofoli</p>
+          <ul><li>2-3q até 3 suítes • 86–121m²</li><li>Financiamento direto 70x</li><li>Entrega jul/2027</li></ul>
+          <p class="preco">R$ 938.412 – 1.336.849<small>5 unidades disponíveis • sinal 30% + 60x + 5 anuais</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Orchid%20Gardens!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">🏦 FINANCIAMENTO CAIXA 50%</div>
+          <span class="tag pre">Lançamento</span>
+          <h3>Res. Nogueira Branco</h3>
+          <p class="loc">Guarapari</p>
+          <ul><li>4 suítes • 135–352m² • 2 a 4 vagas</li><li>Entrada 20% + 24 mensais + 2 anuais</li><li>Apto 201: parcela CAIXA ~R$ 7 mil/mês</li></ul>
+          <p class="preco">A partir de R$ 1.669.000<small>13 unidades • 50% financiado CAIXA</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Nogueira%20Branco!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pre">Em Construção</span>
+          <h3>Infinity Residence</h3>
+          <p class="loc">Praia do Morro • JCC • R. Niterói</p>
+          <ul><li>3-4 suítes • 117–308m² • 1-3 vagas</li><li>Usina fotovoltaica + recarga carro elétrico</li><li>52 unidades • entrega nov/2027</li></ul>
+          <p class="preco">R$ 1.767.000 – 3.191.870<small>Obra desde abr/2024 • benchmark Artlife +83%</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Infinity%20Residence!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pre">Em Construção</span>
+          <h3>Versatto Residence</h3>
+          <p class="loc">Praia do Morro</p>
+          <ul><li>2-3 suítes • 83–123m²</li><li>300m da praia • rooftop</li><li>Entrada 10% até 100x</li></ul>
+          <p class="preco">A partir de R$ 910.649<small>Até R$ 1.933.659</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Versatto!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">NOVO — 3 UNIDADES RESTANTES</div>
+          <span class="tag pre">Em Construção</span>
+          <h3>Ed. Mantova Residence</h3>
+          <p class="loc">Av. Oceânica • Praia do Morro</p>
+          <ul><li>106,5m² • 2 vagas</li><li>Parcelamento em até 60 meses</li><li>Só os aptos 602, 702 e 802</li></ul>
+          <p class="preco">R$ 1.230.000 – 1.250.000<small>3 unidades disponíveis</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Mantova%20Residence!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">NOVO — ENTREGA MAI/27</div>
+          <span class="tag pre">Em Construção</span>
+          <h3>Solar Caravaggio</h3>
+          <p class="loc">Guarapari</p>
+          <ul><li>4 suítes • 212–317m²</li><li>4 vagas por unidade</li><li>12 unidades disponíveis</li></ul>
+          <p class="preco">R$ 2.505.632 – 2.824.378<small>R$/m² de R$ 8.897 a R$ 12.554</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Solar%20Caravaggio!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">NOVO — 24 DE 70 DISPONÍVEIS</div>
+          <span class="tag pre">Lançamento</span>
+          <h3>Res. Aldeia — Torre 2</h3>
+          <p class="loc">Rua Atenas • Praia do Morro</p>
+          <ul><li>3 quartos • 98–286m² • 2 vagas</li><li>Sinal R$ 150–200 mil + 100x</li><li>8 intermediárias</li></ul>
+          <p class="preco">R$ 1.200.000 – 1.815.000<small>24 unidades disponíveis</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20a%20Aldeia%20Torre%202!">Quero saber mais</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="prontos" style="background:#f3f1ea">
+  <div class="container">
+    <h2 class="s-title">Prontos para Morar ou Faturar</h2>
+    <p class="s-sub">Chave na mão: morar, alugar de temporada ou revender.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pronto">Pronto</span>
+          <h3>Ed. Ilha de Creta</h3>
+          <p class="loc">Praia do Morro • SIGO</p>
+          <ul><li>3 quartos • 2 vagas</li><li>Fachada nova • excelente posição</li><li>Pronto pra morar ou faturar</li></ul>
+          <p class="preco">A partir de R$ 990.000<small>14 unidades • R$ 990 mil a R$ 1,31M</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Ilha%20de%20Creta!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">🔥 MOBILIADO — PORTEIRA FECHADA</div>
+          <span class="tag pronto">Pronto</span>
+          <h3>Villa Oceânica — Apto 503</h3>
+          <p class="loc">Praia do Morro • quadra do mar</p>
+          <ul><li>2 quartos mobiliado</li><li>Boxes, espelhos, cortina de vidro</li><li>Pronto pra morar ou faturar</li></ul>
+          <p class="preco">R$ 910.000<small>Temporada já pode começar</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Villa%20Oceânica%20503!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pronto">Pronto</span>
+          <h3>Villa Oceânica — Apto 1101</h3>
+          <p class="loc">Praia do Morro • quadra do mar</p>
+          <ul><li>3 quartos mobiliado • vista mar frontal</li><li>2 vagas</li><li>Cortina de vidro na varanda</li></ul>
+          <p class="preco">R$ 1.380.000<small>9 unidades à venda no edifício</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Villa%20Oceânica%201101!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pronto">Pronto</span>
+          <h3>Ed. Lima — Apto 103</h3>
+          <p class="loc">Praia do Morro • venda direta</p>
+          <ul><li>3 quartos • 3 banheiros • 1 vaga</li><li>1º andar, sem elevador</li><li>Aceita financiamento</li></ul>
+          <p class="preco">R$ 480.000<small>Condomínio na faixa de R$ 350</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Ed.%20Lima%20103!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">🌊 FRENTE MAR • 3 UNIDADES</div>
+          <span class="tag pronto">Pronto</span>
+          <h3>Ed. Marta</h3>
+          <p class="loc">Av. Beira Mar, 2354 • Praia do Morro</p>
+          <ul><li>111m² • 3 quartos sendo 1 suíte</li><li>2 vagas • lazer completo</li><li>Aptos 501, 803 e 901</li></ul>
+          <p class="preco">R$ 1.880.000 – 2.200.000<small>Frente mar • porteira fechada</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Ed.%20Marta!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">🌊 FRENTE MAR • 4 SUÍTES</div>
+          <span class="tag pronto">Pronto</span>
+          <h3>Spazio Azuli — Apto 1204</h3>
+          <p class="loc">Av. Beira Mar • Praia do Morro</p>
+          <ul><li>4 suítes • 208m²</li><li>3 vagas + box</li><li>Frente mar absoluto</li></ul>
+          <p class="preco">R$ 3.199.000<small>R$ 15.380/m²</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Spazio%20Azuli%201204!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="tag pronto">Pronto</span>
+          <h3>Milton Basílio — Apto 103</h3>
+          <p class="loc">Av. Praiana • Praia do Morro</p>
+          <ul><li>2 quartos sendo 1 suíte</li><li>Churrasqueira lateral • 1 vaga</li><li>Condomínio R$ 480</li></ul>
+          <p class="preco">R$ 629.000<small>Novo no portfólio</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Milton%20Basílio%20103!">Quero saber mais</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="selo">🔥 REPASSE — ABAIXO DO LANÇAMENTO</div>
+          <span class="tag pronto">Em obra</span>
+          <h3>Ed. Magdala — 4 unidades</h3>
+          <p class="loc">Enseada Azul • Aguiar de Paula</p>
+          <ul><li>Apto 306 (2q 64m²): R$ 790.000</li><li>Apto 705 (2q 69m²): R$ 860.000</li><li>Apto 401 (3q 3 suítes 118m²): R$ 1.690.000</li></ul>
+          <p class="preco">A partir de R$ 790.000<small>Repasse • sinal a partir de R$ 100 mil</small></p>
+          <a class="btn" href="https://wa.me/5527997111037?text=Quero%20saber%20mais%20sobre%20o%20Magdala!">Quero saber mais</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="temporada">
+  <div class="container">
+    <h2 class="s-title">Temporada na Praia do Morro</h2>
+    <p class="s-sub">Escolha pelo tamanho do grupo. Diárias a partir de R$ 250. Sinal 50% reserva, saldo no check-in.</p>
+    <div style="max-width:760px;margin:22px auto 0;background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 2px 12px rgba(34,51,42,.08)">
+      <p style="font-weight:800;color:#3a5541;margin:0 0 4px;text-align:center;font-size:1.1rem">🔎 Ache seu imóvel em 10 segundos</p>
+      <p style="font-size:.9rem;color:#5a6b78;margin:0 0 16px;text-align:center">Quantas pessoas vão se hospedar?</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center">
+        <a href="#g1" style="background:#e8e3d6;border-radius:10px;padding:14px 8px;text-decoration:none;color:#22332a"><b style="font-size:1.3rem">2–4</b><br><span style="font-size:.78rem">1 quarto<br>a partir de R$ 300</span></a>
+        <a href="#g2" style="background:#e8e3d6;border-radius:10px;padding:14px 8px;text-decoration:none;color:#22332a"><b style="font-size:1.3rem">5–6</b><br><span style="font-size:.78rem">2 quartos<br>R$ 250–350</span></a>
+        <a href="#g3" style="background:#e8e3d6;border-radius:10px;padding:14px 8px;text-decoration:none;color:#22332a"><b style="font-size:1.3rem">7–8</b><br><span style="font-size:.78rem">3 quartos<br>R$ 550–750</span></a>
+        <a href="#g4" style="background:#e8e3d6;border-radius:10px;padding:14px 8px;text-decoration:none;color:#22332a"><b style="font-size:1.3rem">9+</b><br><span style="font-size:.78rem">casas grandes<br>R$ 750+</span></a>
+      </div>
+      <p style="font-size:.85rem;color:#666;margin:14px 0 0;text-align:center">Já sabe as datas? <a href="https://wa.me/5527997111037?text=Ol%C3%A1!%20Quero%20reservar%20temporada%20em%20Guarapari.%20Pessoas%3A%20Datas%3A" style="color:#3a5541;font-weight:700">Chama no WhatsApp</a></p>
+    </div>
+
+    <div id="g1" style="margin:36px 0 16px"><h3 style="font-size:1.25rem;color:#3a5541">1 QUARTO — até 4 pessoas</h3>
+      <p style="font-size:.92rem;color:#5a6b78">Kitnet e studio — casal ou família pequena.</p></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Kitnet e Studio</h3><p class="loc">Praia do Morro</p><ul><li>Studio e 1 quarto completos</li><li>Ideais para casal</li><li>Melhor custo-benefício da orla</li></ul><p class="preco">R$ 300<small>diária na baixa • Réveillon com reserva antecipada</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20um%20imóvel%20de%201%20quarto.%20Datas:">Consultar datas</a></div></div>
+    </div>
+
+    <div id="g2" style="margin:36px 0 16px"><h3 style="font-size:1.25rem;color:#3a5541">2 QUARTOS — até 6 pessoas</h3>
+      <p style="font-size:.92rem;color:#5a6b78">Saquarema, Ouro Preto, Campos Amaral, Fran Tower, Belagio.</p></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Ed. Saquarema — 6 aptos</h3><p class="loc">Praia do Morro • quadra da praia</p><ul><li>Aptos 103, 204, 301, 302, 304 e 306</li><li>3 deles no Booking com 5 estrelas</li><li>Apto 306: até 5 pessoas</li></ul><p class="preco">R$ 250 – 350<small>diária conforme a temporada</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20no%20Ed.%20Saquarema.%20Datas:">Consultar datas</a></div></div>
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Ed. Ouro Preto — 3 aptos</h3><p class="loc">Praia do Morro</p><ul><li>Aptos 202, 301 e 302</li><li>202 no Booking: nota 8,6 • localização 9,6</li><li>Na quadra da praia</li></ul><p class="preco">R$ 250 – 350<small>diária conforme a temporada</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20no%20Ed.%20Ouro%20Preto.%20Datas:">Consultar datas</a></div></div>
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Campos Amaral, Belagio e Diogo Andrade</h3><p class="loc">Praia do Morro</p><ul><li>Campos Amaral 104 e 304</li><li>Belagio 204 e 602</li><li>Diogo Andrade 502</li></ul><p class="preco">R$ 250 – 350<small>diária conforme a temporada</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20um%20apartamento%20de%202%20quartos.%20Datas:">Consultar datas</a></div></div>
+    </div>
+
+    <div id="g3" style="margin:36px 0 16px"><h3 style="font-size:1.25rem;color:#3a5541">3 QUARTOS — até 8 pessoas</h3>
+      <p style="font-size:.92rem;color:#5a6b78">Frente mar e casas.</p></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Ed. Fran Tower 401</h3><p class="loc">Praia do Morro • frente mar</p><ul><li>3 quartos sendo 1 suíte</li><li>2 vagas de garagem • até 8 pessoas</li><li>Vista mar</li></ul><p class="preco">R$ 750<small>diária na baixa</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20o%20Fran%20Tower%20401.%20Datas:">Consultar datas</a></div></div>
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Casa Santa Mônica e Ed. Paris</h3><p class="loc">Praia do Morro</p><ul><li>Casa 3 quartos até 8 pessoas</li><li>Ed. Paris 3+ quartos</li><li>Belagio 602</li></ul><p class="preco">R$ 550 – 700<small>diária na baixa</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20um%20imóvel%20de%203%20quartos.%20Datas:">Consultar datas</a></div></div>
+    </div>
+
+    <div id="g4" style="margin:36px 0 16px"><h3 style="font-size:1.25rem;color:#3a5541">CASAS — 10 pessoas ou mais</h3>
+      <p style="font-size:.92rem;color:#5a6b78">Recanto da Praia, Lúcia Pandolfi, Casa Praia do Morro.</p></div>
+    <div class="grid">
+      <div class="card"><div class="card-body"><span class="tag pronto">Temporada</span><h3>Casas grandes</h3><p class="loc">Praia do Morro</p><ul><li>Recanto da Praia</li><li>Lúcia Pandolfi: 4 suítes frente mar</li><li>Casa Praia do Morro: até 12 pessoas</li></ul><p class="preco">R$ 750+<small>diária na baixa</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20reservar%20uma%20casa%20grande.%20Datas:">Consultar datas</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="administracao" style="background:#22332a;color:#fff">
+  <div class="container">
+    <h2 class="s-title" style="color:#fff">Administração de Temporada</h2>
+    <p class="s-sub" style="color:#cfc9b8">A A2 cuida de tudo: divulgação, check-in e check-out, limpeza, hóspede. Você recebe o resultado — com gestão profissional e números abertos.</p>
+    <div class="grid">
+      <div class="card"><div class="card-body"><span class="tag pronto">RESULTADO REAL</span><h3>R$ 18.250 em 6 meses</h3><p class="loc">Saquarema 302 — quadra do mar</p><ul><li>Repasses reais do Booking, maio a outubro</li><li>Média de R$ 3.041/mês</li><li>Nota 9,0 no Booking (42 avaliações)</li></ul><p class="preco">Resultado real<small>Booking resolve o ano inteiro</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20colocar%20meu%20imóvel%20pra%20render">Quero colocar meu imóvel pra render</a></div></div>
+      <div class="card"><div class="card-body"><span class="tag pronto">INVERNO NÃO É ZERO</span><h3>R$ 9.921 no inverno</h3><p class="loc">Junho a agosto</p><ul><li>A estação que todo mundo acha que não rende</li><li>Booking resolve o inverno</li><li>Ano inteiro faturando</li></ul><p class="preco">Inverno não é zero<small>Jun–Ago</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20colocar%20meu%20imóvel%20pra%20render">Quero colocar meu imóvel pra render</a></div></div>
+      <div class="card"><div class="card-body"><span class="tag pronto">OPERAÇÃO A2</span><h3>26 imóveis administrados</h3><p class="loc">95 reservas • R$ 204 mil bruto na temporada</p><ul><li>Check-in/out, limpeza e hóspede por conta da A2</li><li>Divulgação no site, catálogo e portais</li><li>Relatório de resultados pra você acompanhar</li></ul><p class="preco">Operação A2<small>Temporada 2027</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20colocar%20meu%20imóvel%20pra%20render">Quero colocar meu imóvel pra render</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="investir">
+  <div class="container">
+    <h2 class="s-title">Investir em Guarapari — números, não promessas</h2>
+    <p class="s-sub">Preço por metro quadrado real, cases de valorização e o rendimento da temporada.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Bairro</th><th>R$/m² (referência)</th><th>Perfil</th></tr>
+      <tr><td>Praia do Morro</td><td>R$ 9.500 – 17.100</td><td>Mais liquidez • temporada forte</td></tr>
+      <tr><td>Enseada Azul / Bacutia</td><td>R$ 12.000 – 15.400</td><td>Alto padrão • valorização</td></tr>
+      <tr><td>Praia da Cerca</td><td>R$ 9.200 – 10.000</td><td>Frente mar</td></tr>
+      <tr><td>Nova Guarapari</td><td>R$ 1.200 – 2.000 (lote)</td><td>Terreno • entrada de capital</td></tr>
+    </table></div>
+    <div class="grid" style="margin-top:26px">
+      <div class="card"><div class="card-body"><span class="tag pronto">CASE REAL</span><h3>Art Life: +83% em 4,5 anos</h3><p class="loc">Praia do Morro • Ideally</p><ul><li>Quem comprou na planta viu o m² subir 83%</li><li>Brise: valorização de 35–70%</li><li>Lançamento bem escolhido = patrimônio</li></ul><p class="preco">Case real<small>Valorização comprovada</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20investir%20em%20Guarapari">Quero investir</a></div></div>
+      <div class="card"><div class="card-body"><span class="tag pronto">SIMULAÇÃO</span><h3>Temporada de 2 quartos</h3><p class="loc">Quadra da praia</p><ul><li>Diária média R$ 350 • ocupação 60%</li><li>Alta + inverno no Booking</li><li>Saquarema real: R$ 3.041/mês (mai–out)</li></ul><p class="preco">Renda potencial<small>Rentabilidade potencial, não garantia</small></p><a class="btn" href="https://wa.me/5527997111037?text=Quero%20investir%20em%20Guarapari">Quero investir</a></div></div>
+    </div>
+    <div style="margin:36px 0 16px"><h3 style="font-size:1.25rem;color:#3a5541">Casos de valorização comprovada</h3></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>Empreendimento</th><th>Construtora</th><th>Bairro</th><th>Destaque</th></tr>
+      <tr><td>Lúcia Pandolfi</td><td>Ideally</td><td>Praia do Morro</td><td>Entregue 1,5 ano ANTES do prazo</td></tr>
+      <tr><td>Brise Residence</td><td>Quality</td><td>Praia do Morro</td><td>Valorização de 35–70%</td></tr>
+      <tr><td>Spazio Azuli</td><td>Ideally</td><td>Praia do Morro</td><td>Maior edifício da Praia do Morro</td></tr>
+      <tr><td>Art Life</td><td>Ideally</td><td>Praia do Morro</td><td>Lazer beira-mar • +83% em 4,5 anos</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="contato" class="contato">
+  <div class="container">
+    <h2>Vamos falar do seu imóvel?</h2>
+    <p style="max-width:600px;margin:0 auto 24px;opacity:.95">Comprar, vender ou colocar na temporada — faço a análise de mercado antes de qualquer proposta.</p>
+    <a class="btn" href="https://wa.me/5527997111037?text=Ol%C3%A1%20Adriana!%20Vim%20pelo%20site%20da%20A2.">Falar no WhatsApp</a>
+    <p style="margin-top:22px;font-size:.95rem;opacity:.9">
+      Adriana Carneiro Pena · CRECI/ES 011499 F<br>
+      (27) 99711-1037 · Guarapari/ES
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>A2 Empreendimentos</strong> — Guarapari/ES</p>
+  <p>Adriana Carneiro Pena · CRECI/ES 011499 F · (27) 99711-1037</p>
+  <p style="margin-top:10px;font-size:.8rem;opacity:.75">Preços e disponibilidade sujeitos a alteração sem aviso prévio pelas construtoras. Tabelas conferidas em 04/12/2026.</p>
+</footer>
 </body>
 </html>
